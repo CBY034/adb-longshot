@@ -1,0 +1,13 @@
+﻿# 本機設定與個人裝置資訊（切勿上傳）
+config.json
+*.bak
+*.lnk
+*.vbs
+
+# 編譯輸出與壓縮檔（改放 GitHub Releases）
+*.exe
+*.zip
+
+# Python 暫存
+__pycache__/
+*.pyc
