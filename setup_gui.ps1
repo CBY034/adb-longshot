@@ -218,8 +218,9 @@ function Test-ItemState($item) {
             }
             if (-not $path) { return @{ State = "missing"; Text = "$($item.Name) — $($item.Desc)" } }
             if ($item.Name -eq "adb.exe" -and $item.TargetVer) {
-                $out = & $path version 2>$null
-                $parsed = Parse-SemVer ($out -join " ")
+                $out = & $path version 2>$null
+                $verLine = $out | Where-Object { $_ -match '^Version\s+' } | Select-Object -First 1
+                $parsed = if ($verLine) { Parse-SemVer $verLine } else { Parse-SemVer ($out -join " ") }
                 if ($parsed) {
                     $verStr = "$($parsed.Major).$($parsed.Minor).$($parsed.Build)"
                     $cmp = Compare-Ver $verStr $item.TargetVer
